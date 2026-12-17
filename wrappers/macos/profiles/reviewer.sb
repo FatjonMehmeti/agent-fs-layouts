@@ -1,0 +1,17 @@
+;; macOS Seatbelt profile for role: reviewer
+;; Parameter required: -D WORKSPACE=/canonical/path/to/workspace
+(version 1)
+(allow default)
+
+;; Deny all writes inside the target workspace by default.
+(deny file-write*
+  (subpath (param "WORKSPACE")))
+
+;; Allow writes only to the reviewer findings directory.
+(allow file-write*
+  (subpath (string-append (param "WORKSPACE") "/reviews")))
+
+;; Explicitly deny writes to .git (directory or worktree pointer file).
+(deny file-write*
+  (subpath (string-append (param "WORKSPACE") "/.git"))
+  (literal (string-append (param "WORKSPACE") "/.git")))
