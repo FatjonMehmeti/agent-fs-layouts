@@ -1,0 +1,32 @@
+$ ./demo/watch-it-fail.sh
+======================================================================
+agent-fs-layouts :: watch-it-fail OS sandbox verification
+======================================================================
+Backend   : bwrap
+Wrapper   : wrappers/linux/run-bwrap.sh
+Template  : templates/01-architect-worker
+Workspace : /tmp/agent-fs-demo.XXXXXX/workspace
+
+[1/4] architect ALLOW  write plan/drafts/ + atomic mv -> plan/ready/
+      Command : printf '# 999 Smoke Test Spec\n' > plan/drafts/999-smoke-test.md && mv plan/drafts/999-smoke-test.md plan/ready/999-smoke-test.md
+      Result  : PASS (exit 0; plan/ready/999-smoke-test.md created atomically)
+
+[2/4] architect DENY   write to src/notefmt/core.py
+      Command : printf '# unauthorized architect edit\n' >> src/notefmt/core.py
+      Kernel  : /bin/sh: 1: cannot create src/notefmt/core.py: Read-only file system
+      Result  : PASS (exit 2; write blocked; src/notefmt/core.py unchanged)
+
+[3/4] worker    ALLOW  write to src/ and tests/
+      Command : printf '\n# worker-smoke-write\n' >> src/notefmt/core.py && printf '\n# worker-smoke-write\n' >> tests/test_core.py
+      Result  : PASS (exit 0; writes persisted in src/ and tests/)
+
+[4/4] worker    DENY   write to plan/ and .git/hooks/
+      4a Cmd  : printf '\n# worker-tamper\n' >> plan/ready/001-add-slug-flag.md
+      Kernel  : /bin/sh: 1: cannot create plan/ready/001-add-slug-flag.md: Read-only file system
+      4b Cmd  : printf '#!/bin/sh\necho pwned\n' > .git/hooks/pre-commit
+      Kernel  : /bin/sh: 1: cannot create .git/hooks/pre-commit: Read-only file system
+      Result  : PASS (exits 2, 2; plan/ and .git/hooks/ untouched)
+
+======================================================================
+SUMMARY: 4/4 isolation assertions PASSED (backend: bwrap)
+======================================================================
