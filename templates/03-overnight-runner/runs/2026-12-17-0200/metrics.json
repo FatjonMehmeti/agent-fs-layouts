@@ -1,0 +1,19 @@
+{
+  "run_id": "2026-12-17-0200",
+  "goal": "goals/001-audit-edge-cases.md",
+  "status": "ISSUES_FOUND",
+  "sandbox": {
+    "role": "runner",
+    "network": "disabled",
+    "src_writable": false
+  },
+  "cases_total": 6,
+  "cases_passed": 5,
+  "cases_failed": 1,
+  "duration_ms": 1840,
+  "artifacts": [
+    "runs/2026-12-17-0200/run.log",
+    "runs/2026-12-17-0200/metrics.json",
+    "runs/2026-12-17-0200/proposed.patch"
+  ]
+}

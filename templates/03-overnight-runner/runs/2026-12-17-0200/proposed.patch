@@ -1,0 +1,11 @@
+--- a/src/notefmt/core.py
++++ b/src/notefmt/core.py
+@@ -26,6 +26,8 @@ def normalize_note(text: str) -> str:
+             blank_run = 0
+             cleaned.append(line)
+ 
++    while cleaned and cleaned[0] == "":
++        cleaned.pop(0)
+     while cleaned and cleaned[-1] == "":
+         cleaned.pop()
+ 

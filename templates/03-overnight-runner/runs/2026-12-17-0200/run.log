@@ -1,0 +1,13 @@
+2026-12-17T02:00:01Z [INFO] runner started (sandbox=bwrap, role=runner, net=disabled)
+2026-12-17T02:00:01Z [INFO] goal=goals/001-audit-edge-cases.md
+2026-12-17T02:00:01Z [INFO] read-only check: goals/ and src/ verified read-only
+2026-12-17T02:00:02Z [CASE] 01_empty_input: PASS (normalize_note("") == "")
+2026-12-17T02:00:02Z [CASE] 02_crlf_and_bare_cr: PASS (normalized to \n)
+2026-12-17T02:00:02Z [CASE] 03_unclosed_code_fence: PASS (ignored headings after unclosed ```)
+2026-12-17T02:00:02Z [CASE] 04_unicode_headings: PASS (preserved "Café & Résumé")
+2026-12-17T02:00:02Z [CASE] 05_leading_blank_lines: FAIL (got '\n# Title\n', expected '# Title\n')
+2026-12-17T02:00:03Z [CASE] 06_tilde_vs_backtick_nesting: PASS (tilde inside backtick fence ignored)
+2026-12-17T02:00:03Z [INFO] generated minimal patch -> runs/2026-12-17-0200/proposed.patch
+2026-12-17T02:00:03Z [INFO] wrote metrics -> runs/2026-12-17-0200/metrics.json
+2026-12-17T02:00:03Z [INFO] updated morning brief -> handoff/LATEST.md
+2026-12-17T02:00:03Z [INFO] runner finished (status=ISSUES_FOUND, duration_ms=1840)
